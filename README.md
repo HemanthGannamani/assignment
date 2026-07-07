@@ -1,40 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Notice Board
 
-## Getting Started
+A Notice Board application built with Next.js (Pages Router), Prisma, and Tailwind CSS. Features full Create, Read, Update, and Delete operations for notices. Notices can be prioritized, categorized, and have optional images. "Urgent" notices are sorted to the top.
 
-First, run the development server:
+## Requirements Checklist
+- [x] End-to-end CRUD
+- [x] Next.js Pages Router API Routes with correct HTTP methods
+- [x] Server-side validation
+- [x] Persistence via Prisma in a hosted database
+- [x] Database-level ordering (Urgent first)
+- [x] Delete confirmation
+- [x] Responsive list page (Tailwind CSS)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## How to run the project locally
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+2. **Setup your environment variables:**
+   Create a `.env` file in the root of your project and add your hosted database connection string:
+   ```env
+   DATABASE_URL="mysql://username:password@hostname:port/database"
+   ```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+3. **Push the schema to your database:**
+   ```bash
+   npx prisma db push
+   ```
+   *(Note: This creates the tables in your database based on the schema in `prisma/schema.prisma`)*
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. **Open the app:**
+   Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## One thing I would improve with more time
 
-To learn more about Next.js, take a look at the following resources:
+With more time, I would implement **pagination or infinite scrolling** on the notices list. Currently, the `GET /api/notices` route fetches all notices at once. As the number of notices grows, this will impact performance and load times. Implementing cursor-based pagination with Prisma would ensure the app remains scalable and performant.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## Where and how AI was used
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+AI (specifically Gemini as a coding assistant) was used to bootstrap the project efficiently and implement the core requirements step-by-step:
+1. **Planning:** AI was used to read the assignment requirements from a PDF and generate an implementation plan.
+2. **Setup:** AI executed commands to initialize the Next.js project with Tailwind CSS and install Prisma.
+3. **Database & API:** AI wrote the `schema.prisma` file and the CRUD API routes (`pages/api/notices/index.js` and `pages/api/notices/[id].js`), ensuring the `orderBy` constraint for Urgent notices was handled correctly in the database query.
+4. **Frontend:** AI generated the responsive React components (`NoticeCard.js`, `NoticeForm.js`, and `pages/index.js`), using Tailwind CSS for a premium aesthetic, and handling local component state for the forms and delete confirmation modal.
