@@ -21,7 +21,7 @@ A Notice Board application built with Next.js (Pages Router), Prisma, and Tailwi
 2. **Setup your environment variables:**
    Create a `.env` file in the root of your project and add your hosted database connection string:
    ```env
-   DATABASE_URL="mysql://username:password@hostname:port/database"
+   DATABASE_URL="mysql://zEAHLT7oBkQFXaf.root:AYkMxFXVr0qEYXSx@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/test?sslaccept=strict"
    ```
 
 3. **Push the schema to your database:**
